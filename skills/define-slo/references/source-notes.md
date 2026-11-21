@@ -1,0 +1,15 @@
+# Sources and design decisions
+
+These notes point to the passages relevant to defining an SLO. The checkout and daily-export examples in this skill are original illustrations.
+
+| Publication | Where it informs the skill |
+|---|---|
+| Google, *Site Reliability Engineering* | Chapter 4 distinguishes the observed indicator, the target, and contractual consequences. Chapter 6 explains why measurement location and aggregate latency can hide customer impact. [Service Level Objectives](https://sre.google/sre-book/service-level-objectives/) · [Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) |
+| Google, *The Site Reliability Workbook* | Chapter 2 develops an indicator and implementation, checks coverage against incidents, and iterates with stakeholders. Chapter 13 applies that reasoning across pipeline stages. Appendix A shows a reviewable objective and budget. [Implementing SLOs](https://sre.google/workbook/implementing-slos/) · [Data Processing Pipelines](https://sre.google/workbook/data-processing/) · [Example SLO Document](https://sre.google/workbook/slo-document/) |
+| Google, *Building Secure and Reliable Systems* | Chapters 4 and 8 inform the treatment of payment dependencies, intended denials, and degraded responses. The definition of success should preserve the product's security and correctness requirements. [Design Tradeoffs](https://google.github.io/building-secure-and-reliable-systems/raw/ch04.html) · [Design for Resilience](https://google.github.io/building-secure-and-reliable-systems/raw/ch08.html) |
+| Google, *The Art of SLOs*, participant handbook | The sections on specifying and measuring SLIs inform the progression from user journey to eligible event, outcome, and observation point. [Participant handbook](https://sre.google/static/pdf/art-of-slos-handbook-a4.pdf) |
+| Google, *The Art of SLOs*, facilitator handbook | The purchase and app-launch exercises show how third parties, client visibility, and outcome classification change the interpretation of metrics. [Facilitator handbook](https://sre.google/static/pdf/art-of-slos-howto-a4.pdf) |
+| *Enterprise Roadmap to SRE* | The discussion of service-level objectives and adoption connects measurement to decisions a service owner can actually make. [Google-hosted edition](https://sre.google/static/pdf/enterprise-roadmap-to-sre.pdf) |
+| AWS, *Reliability Pillar* | The disaster recovery guidance distinguishes recovery time and recovery point objectives, both useful when a team proposes uptime as its only recovery criterion. [Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/reliability.html) |
+
+Google's Customer Reliability Engineering team created *The Art of SLOs*. Its workshop method is adapted here into agent instructions with new examples. Google publishes the workshop materials under Creative Commons Attribution 4.0 International. [Workshop and attribution](https://sre.google/resources/practices-and-processes/art-of-slos/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
