@@ -20,6 +20,12 @@ Copy the complete `define-slo` folder into the skills directory your agent uses.
 
 The review is read-only, and the findings come back in the conversation. If the agent proposes changing code, instrumentation, or a dashboard, it explains the specific edit and how it would verify the result. It waits for your approval before making the change.
 
+## Update: Checking what the dashboard counts
+
+The agent now traces individual events through both the dashboard query and the proposed objective. In the checkout example, one submission never reaches the server and another reaches it twice after a retry. The dashboard counts four responses from four submissions. Those totals agree by coincidence. Following each submission through checkout shows that three responses carried a successful status, yet only two shoppers saw the right result on time.
+
+The review also gives the team a clearer decision when some outcomes are missing. Suppose 10,000 people submitted an order and the target allows 10 misses. Once 15 misses are confirmed, the team knows it missed the target, even if it is still waiting for some of the other results. The agent explains what the evidence supports, whether the objective is ready to adopt, and what a pilot would need to establish. The [measurement checks](references/measurement-checks.md) also cover targets for infrequent events and outages that affect one group of users.
+
 ## References
 
 The same reasoning applies to a checkout request that never reaches the server or a pipeline that finishes with stale data. The skill includes a [worked checkout review](references/checkout.md) and a [guide to choosing what to measure](references/indicator-choices.md). For the reasoning behind the method, the [source notes](references/source-notes.md) point to the relevant sections of Google’s SRE books, its *Art of SLOs* workshop, and the AWS reliability guidance.

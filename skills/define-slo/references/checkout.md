@@ -13,3 +13,24 @@ A fictional team asks whether its API dashboard proves that 99.9% of shoppers se
 **Budget check.** With 20,000 eligible attempts and a target of 99.9%, the budget is 20 bad attempts. With 21 bad attempts, attainment is 19,979 / 20,000 = 99.895%, below target. Evaluate before rounding. Turning the 20 attempts into minutes would require additional traffic assumptions.
 
 **Review outcome.** The dashboard can support a narrower handler objective once its filters are verified. To adopt the checkout objective, confirm the treatment of declines, check whether the event pair exists, and compare a baseline and a known customer-impacting incident against the proposed threshold.
+
+## Reconcile a query with attempts
+
+Suppose this dashboard reads one row per HTTP response. For this fictional sample the table contains only checkout traffic in the evaluation window.
+
+```sql
+SELECT SUM(CASE WHEN status BETWEEN 200 AND 299 THEN 1 ELSE 0 END) AS good,
+       COUNT(*) AS total
+FROM handler_responses;
+```
+
+The following observations come from a separate client trace. The objective counts each intentional submission once and requires a correct visible result within five seconds.
+
+| Attempt | Handler responses | What the shopper saw | Dashboard good / total | Objective good / total |
+|---|---|---|---|---|
+| A | 200 | Confirmation after 2 seconds | 1 / 1 | 1 / 1 |
+| B | None | Connection failure | 0 / 0 | 0 / 1 |
+| C | 503, then 200 on automatic retry | Confirmation after 4 seconds | 1 / 2 | 1 / 1 |
+| D | 200 | Confirmation after 8 seconds | 1 / 1 | 0 / 1 |
+
+The dashboard gives 3/4 and the objective gives 2/4. Their totals agree only because the extra response for C offsets the missing submission B. Changing the HTTP success filter cannot recover B. Start from the submission population, correlate visible outcomes by attempt ID, and check the deadline. Pilot that measurement against an independently captured checkout trace before using it to judge attainment.
