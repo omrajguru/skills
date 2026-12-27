@@ -1,0 +1,39 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SirLeaksReadOnlyExtras",
+      "Effect": "Allow",
+      "Action": [
+        "access-analyzer:ListAnalyzers",
+        "access-analyzer:ListFindings",
+        "amplify:ListApps",
+        "amplify:ListBranches",
+        "ce:GetCostAndUsage",
+        "cloudtrail:DescribeTrails",
+        "cloudtrail:GetTrailStatus",
+        "cloudtrail:LookupEvents",
+        "cognito-identity:DescribeIdentityPool",
+        "cognito-idp:DescribeUserPool",
+        "dynamodb:DescribeContinuousBackups",
+        "guardduty:GetFindings",
+        "guardduty:ListDetectors",
+        "guardduty:ListFindings",
+        "iam:GenerateCredentialReport",
+        "iam:GetCredentialReport",
+        "lambda:GetPolicy",
+        "lambda:ListFunctionUrlConfigs",
+        "lambda:ListFunctions",
+        "sns:GetTopicAttributes",
+        "sqs:GetQueueAttributes"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SirLeaksApiGatewayRead",
+      "Effect": "Allow",
+      "Action": "apigateway:GET",
+      "Resource": ["arn:aws:apigateway:*::/restapis*", "arn:aws:apigateway:*::/apis*"]
+    }
+  ]
+}

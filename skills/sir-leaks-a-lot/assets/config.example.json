@@ -1,0 +1,21 @@
+{
+  "aws": [
+    {"profile": "sir-leaks", "regions": ["us-east-1"], "decoy_users": [], "cost_check": true}
+  ],
+  "azure": [
+    {"subscription": "00000000-0000-0000-0000-000000000000"}
+  ],
+  "github": ["your-user-name", "your-organization"],
+  "web": {
+    "domains": ["example.com"],
+    "hosts": ["example.com", "app.example.com"],
+    "private_routes": ["https://app.example.com/api/me"],
+    "mcp_servers": ["https://mcp.example.com/mcp"],
+    "cors_paths": {"app.example.com": ["/api/me"]}
+  },
+  "leaks": {
+    "repos": ["~/code/my-app"],
+    "urls": ["https://example.com"]
+  },
+  "apps": []
+}
