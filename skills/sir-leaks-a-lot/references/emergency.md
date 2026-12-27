@@ -1,6 +1,6 @@
 # Emergency steps
 
-For likely break-ins. Every action here belongs to the user: offer the step, explain what it breaks, and wait for a yes.
+For likely break-ins. These are steps for the account owner to take. Share the ones that fit, say what each could break, and leave the doing to them. Afterwards, rerun the checks to confirm the hole is closed.
 
 ## The order that works
 
@@ -9,7 +9,7 @@ For likely break-ins. Every action here belongs to the user: offer the step, exp
 3. **Cut access:** disable rather than delete, because a disabled key can still be studied.
 4. **Look for what they left behind** before relaxing: new users, keys, roles, functions, OAuth apps, mail rules.
 5. **Rotate** everything the intruder could have read.
-6. **Close the hole,** then run Sir Leaks in deep mode.
+6. **Close the hole,** then ask for a deep run.
 
 ## AWS
 

@@ -124,7 +124,7 @@ class Aws(Collector):
         self.account, self.arn = me["Account"], me["Arn"]
         if self.arn.endswith(":root"):
             self.finding("self_access", "high", self.arn, "Sir Leaks is signed in as the root user", self.arn,
-                         "Create the read only login in references/setup.md and remove root access keys.")
+                         "Create the read only login in docs/logins.md and remove root access keys.")
             return
         try:
             names = self.own_policies()
@@ -134,7 +134,7 @@ class Aws(Collector):
         strong = [n for n in names if n in ("AdministratorAccess", "PowerUserAccess", "IAMFullAccess")]
         if strong:
             self.finding("self_access", "medium", self.arn, "Sir Leaks's login can change things",
-                         ", ".join(strong), "Switch this profile to the read only login in references/setup.md.")
+                         ", ".join(strong), "Switch this profile to the read only login in docs/logins.md.")
 
     def own_policies(self):
         name = self.arn.split("/")
